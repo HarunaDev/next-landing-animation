@@ -37,7 +37,7 @@ const Navbar = () => {
             <ul>
                 {navLinks.map((link) => (
                     <li key={link.id}>
-                        <a href={`#${link.id}`}>{link.title}</a>
+                        <Link href={`#${link.id}`}>{link.title}</Link>
                     </li>
                 ))}
             </ul>

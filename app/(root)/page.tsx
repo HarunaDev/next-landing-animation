@@ -1,8 +1,10 @@
+import Hero from '@/components/Hero'
 import React from 'react'
 
 const Page = () => {
   return (
-    <div className='flex-center h-[100dvh]'>
+    <div className=''>
+      <Hero />
       
     </div>
   )
