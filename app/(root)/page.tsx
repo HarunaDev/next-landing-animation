@@ -1,3 +1,4 @@
+import About from '@/components/About'
 import Cocktails from '@/components/Cocktails'
 import Hero from '@/components/Hero'
 import React from 'react'
@@ -7,6 +8,7 @@ const Page = () => {
     <div className=''>
       <Hero />
       <Cocktails />
+      <About />
     </div>
   )
 }
