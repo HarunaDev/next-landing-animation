@@ -1,8 +1,28 @@
+'use client'
 import { cocktailLists, mockTailLists } from '@/constants'
 import Image from 'next/image'
 import React from 'react'
+import gsap from "gsap";
+import { useGSAP } from '@gsap/react';
 
 const Cocktails = () => {
+    useGSAP(() => {
+        const parallaxTimeline = gsap.timeline({
+            scrollTrigger: {
+                trigger: '#cocktails',
+                start: 'top 30%',
+                end: 'bottom 80%',
+                scrub: true,
+            }
+        });
+
+        parallaxTimeline.from('#c-left-leaf', {
+            x: -100, y: 100
+        })
+        .from('#c-right-leaf', {
+            x: 100, y: 100
+        })
+    })
   return (
     <section id='cocktails' className="noisy" >
         <Image src="/images/cocktail-left-leaf.png" alt="l-leaf" id='c-left-leaf' width="300" height="300"/>
@@ -19,7 +39,7 @@ const Cocktails = () => {
                             <p>{country} | {detail}</p>
                         </div>
 
-                        <span>{price}</span>
+                        <span>- {price}</span>
                     </li>
                 ))}</ul>
             </div>
@@ -29,7 +49,7 @@ const Cocktails = () => {
 
                 <ul>{mockTailLists.map(({name, country, detail, price}) => (
                     <li key={name}>
-                        <div className='md:me-28'>
+                        <div className='me-28'>
                             <h3>{name}</h3>
                             <p>{country} | {detail}</p>
                         </div>
