@@ -19,6 +19,8 @@ const Hero = () => {
 
         const paragraphSplit = new SplitText('.subtitle', {type: 'lines'})
 
+        const video = videoRef.current;
+
         heroSplit.chars.forEach((char) => char.classList.add('text-gradient'))
 
         gsap.from(heroSplit.chars, {
@@ -59,11 +61,38 @@ const Hero = () => {
             }
         });
 
-        videoRef.current.onloadedmetadata = () => {
-            tl.to(videoRef.current, {
-                currentTime: videoRef.current.duration
-            })
-        }
+        // videoRef.current.onloadedmetadata = () => {
+        //     tl.to(videoRef.current, {
+        //         currentTime: videoRef.current.duration
+        //     })
+        // }
+
+        const setupVideoTimeline = () => {
+            tl.clear();
+            tl.to(video, {
+              currentTime: video.duration,
+              ease: 'none',
+            });
+    
+            ScrollTrigger.refresh();
+          };
+    
+          // ✅ Handle cached + fresh metadata
+          if (video.readyState >= 1) {
+            setupVideoTimeline();
+          } else {
+            video.addEventListener('loadedmetadata', setupVideoTimeline, {
+              once: true,
+            });
+          }
+    
+          /* ---------- CLEANUP ---------- */
+          return () => {
+            heroSplit.revert();
+            paragraphSplit.revert();
+            tl.kill();
+            ScrollTrigger.getAll().forEach((st) => st.kill());
+          };
         
     }, [])
   return (
